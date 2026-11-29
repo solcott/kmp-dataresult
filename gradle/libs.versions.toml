@@ -50,7 +50,7 @@ kotlinx-serialization = "1.13.0"
 detekt = "2.0.0-alpha.6"
 dependency-analysis = "3.21.0"
 dependency-sorter = "0.21.0"
-ktfmt = "0.28.0"
+ktfmt = "0.29.0"
 publish = "0.37.0"
 
 # Test
