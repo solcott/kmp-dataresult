@@ -47,7 +47,7 @@ ktor = "3.6.2"
 kotlinx-serialization = "1.13.0"
 
 # Build tooling
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.7"
 dependency-analysis = "3.21.0"
 dependency-sorter = "0.21.0"
 ktfmt = "0.29.0"
@@ -90,7 +90,7 @@ turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kotlin-compose-compiler-plugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
-detekt-compose-rules = { module = "io.nlopez.compose.rules:detekt", version = "0.6.8" }
+detekt-compose-rules = { module = "io.nlopez.compose.rules:detekt", version = "0.6.10" }
 
 [plugins]
 android-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
