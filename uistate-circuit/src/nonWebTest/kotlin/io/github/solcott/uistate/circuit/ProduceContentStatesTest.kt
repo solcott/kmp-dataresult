@@ -29,13 +29,11 @@ class ProduceContentStatesTest {
 
   @Test
   fun foldsTheGroupIntoOneStatePerSource() = runTest {
-    presenterTestOf(
-      {
-        GroupWrapper(
-          produceRetainedContentStates(contentStatesOf(emptyList<String>(), 0)) { flowOf(answer) },
-        )
-      },
-    ) {
+    presenterTestOf({
+      GroupWrapper(
+        produceRetainedContentStates(contentStatesOf(emptyList<String>(), 0)) { flowOf(answer) },
+      )
+    }) {
       val loaded = awaitGroupWhere { it.hasLoaded }
 
       assertEquals(listOf("a"), loaded.first.data)
@@ -52,15 +50,13 @@ class ProduceContentStatesTest {
     first.emit(answer)
     val neverAnswers = MutableSharedFlow<Outcomes2<List<String>, Int>>()
 
-    presenterTestOf(
-      {
-        GroupWrapper(
-          params.produceRetainedContentStates(contentStatesOf(emptyList<String>(), 0)) { p ->
-            if (p == "first") first else neverAnswers
-          },
-        )
-      },
-    ) {
+    presenterTestOf({
+      GroupWrapper(
+        params.produceRetainedContentStates(contentStatesOf(emptyList<String>(), 0)) { p ->
+          if (p == "first") first else neverAnswers
+        },
+      )
+    }) {
       awaitGroupWhere { it.hasLoaded && !it.isAnyLoading }
 
       params.emit("second")
