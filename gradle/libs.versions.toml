@@ -35,7 +35,7 @@ compose-runtime = "1.13.0"
 # equal to compose-runtime: androidx publishes constraints that align the whole runtime group
 # (runtime, runtime-retain, runtime-saveable) to this version, so it is the Compose runtime floor
 # for every consumer of those two modules anyway, and a lower value here would only mislead.
-compose-runtime-annotation = "1.13.0"
+compose-runtime-annotation = "1.13.1"
 # Ktor, for `dataresult-ktor`. A floor, not a pin: 3.0.0 is the first stable 3.x and already
 # publishes every target here, wasmJs and macosArm64 included. It is also the first line where
 # timeouts are IOExceptions rather than CancellationExceptions, which the classification relies on.
