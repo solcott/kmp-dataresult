@@ -8,6 +8,9 @@
   `runtime` and `runtime-retain`. androidx aligns the runtime group, so an app on Compose
   Multiplatform 1.12 will resolve runtime 1.13.0 under the rest of CMP 1.12. Move to CMP 1.13
   (1.13.0-rc01 at the time of writing) to keep them in step.
+- Built with Kotlin 2.5.0, up from 2.4.21. Consumers need Kotlin 2.4 or newer (up from 2.3): a
+  compiler reads metadata and klibs at most one version ahead of itself, and every module now
+  depends on kotlin-stdlib 2.5.0.
 
 ## 0.1.0
 
