@@ -33,11 +33,7 @@ kotlin {
       implementation(libs.composeRuntimeAnnotations)
     }
 
-    // `nonWebTest`, not `commonTest`: `presenterTestOf` runs on Molecule, whose frame clock lives
-    // in a browser-only source set. Under Node recomposition never advances, so a web test would
-    // hang to the timeout rather than fail. Nothing here is platform-specific, so jvm + Android
-    // host + the two Apple targets is honest coverage.
-    named("nonWebTest").dependencies {
+    commonTest.dependencies {
       implementation(kotlin("test"))
       // The presenter under test returns a CircuitUiState, so the tests use circuit-runtime
       // directly. circuit-test brings it in only transitively.
@@ -47,4 +43,18 @@ kotlin {
       implementation(libs.turbine)
     }
   }
+}
+
+// `presenterTestOf` runs on Molecule, and circuit-test brings in 2.2.0. On js and wasmJs that
+// version reads `window.performance` for frame times, which throws under Node, so raise it to
+// 2.3.0. A constraint, not a dependency: the tests never call Molecule directly.
+dependencies { constraints { add("commonTestImplementation", libs.molecule.runtime) } }
+
+// The tests compile for wasmJs but its test bundle doesn't load. circuit-test brings in Compose UI,
+// and on wasmJs that imports `skiko.mjs`, which this build doesn't unpack into the test package.
+// Node fails with ERR_MODULE_NOT_FOUND before any test starts. js has no such import, and
+// nothing here is wasm-specific, so js stands in for the web. (The frame clock was never the
+// problem; see `kmp-library`.)
+tasks.withType<org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest>().configureEach {
+  if (name.startsWith("wasmJs")) enabled = false
 }

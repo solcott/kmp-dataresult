@@ -21,7 +21,7 @@ import kotlinx.coroutines.test.runTest
 
 /**
  * The composable wiring: `retain`, the keyed effect, and `rememberUpdatedState`. The fold itself is
- * covered on every target by `CollectContentStateTest`; these need a Compose frame clock.
+ * covered by `CollectContentStateTest`; these run a composition under Molecule.
  *
  * No `RetainedValuesStore` is installed here, so `retain` behaves as `remember` — which is enough,
  * because a key change does not remove anything from composition.
