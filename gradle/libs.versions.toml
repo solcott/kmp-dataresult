@@ -26,7 +26,7 @@ apollo-normalized-cache = "1.0.9"
 store5 = "5.1.0-beta01"
 # Circuit, for `uistate-circuit`'s produceRetainedState. A floor, not a pin -- Gradle resolves
 # upward, so a consumer ahead of this is fine.
-circuit = "0.39.0"
+circuit = "0.40.0"
 # androidx Compose runtime, for `uistate-compose` and `uistate-circuit`. A floor, not a pin. It is
 # ahead of circuit 0.39.0, which needs only 1.12.1, so it does raise consumers: 1.13.0 is what
 # Compose Multiplatform 1.13 maps its runtime to, and a CMP 1.12 app gets this runtime under it.
