@@ -59,13 +59,11 @@ done | grep -o '[0-9]*' | awk '{s+=$1} END {print s" tests"}'
 Narrow the `find` to the module and target you ran (for example `uistate/build/test-results/jvmTest`). Compare the count
 with the declared tests, `grep -c '@Test'` over the source sets that target compiles:
 
-- jvm, android, and Apple targets run `commonTest` + `nonWebTest`.
-- js and wasmJs run only `commonTest`.
+- Every target runs `commonTest`, which holds all of the tests.
 
-The expected zero and partial counts are these. Report them as expected, not as a problem:
-- `uistate-circuit` has only `nonWebTest` sources, so its js/wasmJs test tasks run **0** tests.
-- `uistate-compose`'s js/wasmJs runners run only `CollectContentStateTest`; `ProduceContentStateTest`
-  is nonWeb.
+The one expected exception. Report it as expected, not as a problem:
+- `uistate-circuit`'s wasmJs test tasks are disabled (SKIPPED), because circuit-test's Compose UI
+  needs `skiko.mjs`, which isn't packaged for the test. Its js runner runs all of its tests.
 
 Any other count of 0, or a count below the `@Test` total, is the headline finding.
 

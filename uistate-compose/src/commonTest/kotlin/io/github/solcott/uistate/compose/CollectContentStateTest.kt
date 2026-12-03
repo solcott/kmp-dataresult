@@ -32,7 +32,7 @@ import kotlinx.coroutines.test.runTest
 
 /**
  * The fold on its own. A `MutableState` is a plain snapshot holder and no composition is involved,
- * so unlike anything that needs a Compose frame clock, these run on every target — web included.
+ * so these need no Molecule.
  */
 class CollectContentStateTest {
 

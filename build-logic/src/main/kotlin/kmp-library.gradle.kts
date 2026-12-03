@@ -1,5 +1,3 @@
-import com.android.build.api.withAndroid
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
@@ -25,23 +23,12 @@ val moduleNamespace = "io.github.solcott.${project.name.replace('-', '.')}"
 val jvmBytecodeTarget = libs.findVersion("jvm-compat").get().requiredVersion
 
 kotlin {
-  // Applied implicitly by KGP, but stated here because it is what creates the intermediate
-  // source sets (`appleMain`, `webMain`, `nativeMain`) modules may want to use.
-  //
-  // `nonWeb` is the one addition to the default set. A module whose tests need a Compose frame
-  // clock cannot test on js/wasmJs -- Molecule's clock lives in its `browserMain` source set, so
-  // under Node recomposition never advances and a test awaiting a second emission hangs to the
-  // timeout rather than failing. Such a module puts its tests in `nonWebTest`.
-  @OptIn(ExperimentalKotlinGradlePluginApi::class)
-  applyDefaultHierarchyTemplate {
-    common {
-      group("nonWeb") {
-        withJvm()
-        @Suppress("UnstableApiUsage") withAndroid()
-        withNative()
-      }
-    }
-  }
+  // The default hierarchy template (applied implicitly by KGP) gives `appleMain`, `webMain` and
+  // `nativeMain`. There used to be a custom `nonWeb` group for Compose-composition tests, on the
+  // belief that Molecule had no frame clock under Node and those tests hung. They never hung:
+  // Molecule 2.2.0's shared web `nanoTime()` read `window.performance`, and `window` doesn't exist
+  // under Node, so every frame threw. `RecompositionMode.Immediate` brings its own common clock;
+  // from Molecule 2.3.0 it reads the `performance` global, and those tests run on js and wasmJs.
 
   jvmToolchain(libs.findVersion("jvm-toolchain").get().requiredVersion.toInt())
 
@@ -121,7 +108,7 @@ detekt {
   // The plain `detekt` task (the one `check` runs) defaults to src/main/kotlin and src/test/kotlin,
   // which a KMP module doesn't have, so it reported NO-SOURCE and linted nothing. Point it at
   // every Kotlin source set instead. The provider defers the lookup until the default hierarchy
-  // template and module build files have created all of them (commonMain, nonWebTest, ...).
+  // template and module build files have created all of them (commonMain, appleMain, ...).
   source.setFrom(files(provider { kotlin.sourceSets.map { it.kotlin.sourceDirectories } }))
   config.setFrom(files("$rootDir/detekt/detekt.yml"))
   buildUponDefaultConfig = true
