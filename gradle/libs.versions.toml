@@ -54,6 +54,8 @@ ktfmt = "0.29.0"
 publish = "0.37.0"
 
 # Test
+# At least 2.3.0: 2.2.0 reads `window.performance` for frame times, which throws under Node, so
+# the composition tests fail on js and wasmJs. uistate-circuit pins it over circuit-test's 2.2.0.
 molecule = "2.3.0"
 # Test-only, for dataresult-apollo, whose tests touch okio types through apollo-api. This is the
 # version apollo-api 5.1.0 already resolves, so declaring it changes nothing on the classpath.

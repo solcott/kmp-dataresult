@@ -20,15 +20,15 @@ Adapters should follow `dataresult-apollo`, Compose integrations `uistate-compos
      signature and `implementation` otherwise, and put a comment on each saying which it is and why.
      Add new libraries to `gradle/libs.versions.toml` as *floors* (the minimum version needed), with a
      comment.
-   - Put tests that need a Compose frame clock (Molecule, `presenterTestOf`) in
-     `named("nonWebTest").dependencies`, not `commonTest`.
+   - Test dependencies go in `commonTest.dependencies`. Molecule and `presenterTestOf` tests run on
+     every target, given Molecule >= 2.3.0 (see `kmp-library`).
 
 3. **`build-logic/src/main/kotlin/kmp-published.gradle.kts`**: add a `descriptions` entry keyed by
    the module name. The build fails without one.
 
 4. **Sources** go under `<name>/src/commonMain/kotlin/io/github/solcott/<name with '-' → '/'>/`. The
    Android namespace is derived as `io.github.solcott.<name with '-' → '.'>`, so the package must
-   match. Tests go in `commonTest` (or `nonWebTest`).
+   match. Tests go in `commonTest`.
 
 5. **Swift export:** if the module's API is reachable from `dataresult` or `uistate`, apply the
    `swift-export-guard` plugin next to `kmp-published`, and follow `.claude/rules/swift-export.md`.

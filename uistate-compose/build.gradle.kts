@@ -24,12 +24,11 @@ kotlin {
       api(libs.kotlinx.coroutines.core)
     }
 
-    // The fold itself needs no composition, so its tests run everywhere, web included.
-    commonTest.dependencies { implementation(libs.kotlinx.coroutines.test) }
-
-    // The composables need a Compose frame clock, which Molecule only has off the web: under Node,
-    // recomposition never advances and a test awaiting a second emission hangs to the timeout.
-    named("nonWebTest").dependencies {
+    // Every test runs on every target, web included. The composables run under Molecule's
+    // `RecompositionMode.Immediate`, whose clock is common code. It needs Molecule 2.3.0 on js and
+    // wasmJs: 2.2.0 read `window.performance` for frame times, which throws under Node.
+    commonTest.dependencies {
+      implementation(libs.kotlinx.coroutines.test)
       implementation(libs.molecule.runtime)
       implementation(libs.turbine)
     }
