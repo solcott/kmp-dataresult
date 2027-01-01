@@ -3,7 +3,7 @@ plugins {
   id("kmp-published")
 }
 
-// No macosArm64: Store5 publishes no macosArm64 artifact (checked against 5.1.0-beta01), so this
+// No macosArm64: Store5 publishes no macosArm64 artifact (checked against 5.1.0), so this
 // module cannot have the slice the others do. Revisit if Store5 starts publishing one.
 kotlin {
   sourceSets {
