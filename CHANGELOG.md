@@ -11,6 +11,8 @@
 - Built with Kotlin 2.5.0, up from 2.4.21. Consumers need Kotlin 2.4 or newer (up from 2.3): a
   compiler reads metadata and klibs at most one version ahead of itself, and every module now
   depends on kotlin-stdlib 2.5.0.
+- `dataresult-store5` requires Store 5.1.0, up from 5.1.0-beta01. The library code is the same; this
+  only moves consumers off a pre-release.
 
 ## 0.1.0
 
